@@ -72,6 +72,11 @@ console.log('Passed: static privacy page, three languages, language preference a
 assert.match(page,/<link rel="canonical" href="https:\/\/crownturn.com\/">/);
 assert.match(page,/<meta property="og:image" content="https:\/\/crownturn.com\/share.png">/);
 assert.match(page,/<h1>Crownturn/);
+// The listing verifier can discover the badge before JavaScript executes.
+assert.match(page, /<a href="https:\/\/indieradar\.games\/games\/crownturn"[^>]*><img[^>]+src="https:\/\/indieradar\.games\/badges\/crest\.svg"[^>]+alt="Spotted on IndieRadar"[^>]+width="120"[^>]+height="96"[^>]+referrerpolicy="no-referrer"[^>]+crossorigin="anonymous"/);
+assert.equal((page.match(/indieradar\.games\/badges\/crest\.svg/g)||[]).length,1);
+for(const lang of ['en','uk','nl'])assert(privacyContent[lang].sections.some(([,description])=>description.includes('indieradar.games')));
+
 for(const lang of ['en','uk','nl']){
  const guide=readFileSync(`dist/client/${lang}/how-to-play.html`,'utf8');
  assert.match(guide,new RegExp(`<html lang="${lang}">`));
